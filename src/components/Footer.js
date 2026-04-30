@@ -29,16 +29,16 @@ export default function Footer() {
           <h3 className="font-semibold text-sm uppercase tracking-widest text-gray-400 mb-4">Legal</h3>
           <ul className="flex flex-col gap-2.5">
             <li>
-              <a href="#" className="text-gray-300 text-sm hover:text-white transition">Terminos y condiciones</a>
+              <button className="text-gray-300 text-sm hover:text-white transition text-left">Terminos y condiciones</button>
             </li>
             <li>
-              <a href="#" className="text-gray-300 text-sm hover:text-white transition">Politica de privacidad</a>
+              <button className="text-gray-300 text-sm hover:text-white transition text-left">Politica de privacidad</button>
             </li>
             <li>
-              <a href="#" className="text-gray-300 text-sm hover:text-white transition">Tratamiento de datos personales</a>
+              <button className="text-gray-300 text-sm hover:text-white transition text-left">Tratamiento de datos personales</button>
             </li>
             <li>
-              <a href="#" className="text-gray-300 text-sm hover:text-white transition">Ley 1581 de 2012</a>
+              <button className="text-gray-300 text-sm hover:text-white transition text-left">Ley 1581 de 2012</button>
             </li>
           </ul>
         </div>
