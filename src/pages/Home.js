@@ -1,10 +1,7 @@
 import { useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
 
 export default function Home({ openModal }) {
-  const webinarRef = useRef(null);
   const [servicioActivo, setServicioActivo] = useState(0);
-  const navigate = useNavigate();
 
   const servicios = [
     {
@@ -27,44 +24,12 @@ export default function Home({ openModal }) {
     },
   ];
 
-  const webinarsPreview = [
-    {
-      titulo: "Detección de fraude en banca",
-      imagen: "/fraude_banca.png",
-      descripcion: "Modelos predictivos para identificar transacciones sospechosas y reducir pérdidas financieras.",
-      tag: "Finanzas",
-      fecha: "15 ago 2025",
-      precio: 1199000,
-    },
-    {
-      titulo: "Analítica clínica en el sector salud",
-      imagen: "/datos_salud.png",
-      descripcion: "Cómo los datos clínicos pueden mejorar la eficiencia operativa y apoyar decisiones médicas.",
-      tag: "Salud",
-      fecha: "5 sep 2025",
-      precio: 1299000,
-    },
-    {
-      titulo: "Business Intelligence para gerentes",
-      imagen: "/BI.png",
-      descripcion: "Dashboards, KPIs y storytelling con datos para líderes y tomadores de decisiones.",
-      tag: "Estrategia",
-      fecha: "12 sep 2025",
-      precio: 1199000,
-    },
-  ];
-
-  const formatPrecio = (precio) =>
-    precio.toLocaleString("es-CO", { style: "currency", currency: "COP", minimumFractionDigits: 0 });
-
   return (
     <div>
 
       {/* HERO */}
       <section className="bg-gray-50 py-20 px-10">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12">
-
-          {/* Texto */}
           <div className="flex-1 text-left">
             <span className="text-blue-600 font-semibold text-sm uppercase tracking-widest mb-4 block">
               Analítica avanzada · BI · Modelos predictivos
@@ -79,21 +44,19 @@ export default function Home({ openModal }) {
             </p>
             <div className="flex gap-4">
               <button
-                onClick={() => navigate("/webinars")}
+                onClick={() => openModal("consultoria")}
                 className="bg-blue-600 text-white px-6 py-3 rounded font-semibold hover:bg-blue-700 transition"
               >
-                Explorar webinars
+                Agendar consultoría
               </button>
               <button
                 onClick={() => openModal("consultoria")}
                 className="border border-blue-600 text-blue-600 px-6 py-3 rounded font-semibold hover:bg-blue-50 transition"
               >
-                Agendar consultoría
+                Conocer más
               </button>
             </div>
           </div>
-
-          {/* Imagen */}
           <div className="flex-1">
             <img
               src="/datos_decisiones.png"
@@ -101,11 +64,10 @@ export default function Home({ openModal }) {
               className="w-full rounded-2xl object-cover shadow-lg"
             />
           </div>
-
         </div>
       </section>
 
-      {/* SERVICIOS — carrusel */}
+      {/* SERVICIOS */}
       <section className="py-24 px-10 bg-white">
         <h2 className="text-3xl font-bold text-center mb-4 text-gray-800">
           Soluciones diseñadas para decisiones estratégicas
@@ -116,8 +78,6 @@ export default function Home({ openModal }) {
         </p>
 
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row gap-10 items-center">
-
-          {/* Imagen izquierda — cambia con el servicio activo */}
           <div className="flex-1">
             <img
               src={servicios[servicioActivo].imagen}
@@ -126,10 +86,7 @@ export default function Home({ openModal }) {
             />
           </div>
 
-          {/* Carrusel derecha */}
           <div className="flex-1">
-
-            {/* Tabs */}
             <div className="flex gap-2 mb-8">
               {servicios.map((s, i) => (
                 <button
@@ -146,20 +103,14 @@ export default function Home({ openModal }) {
               ))}
             </div>
 
-            {/* Contenido activo */}
             <div className="transition-all">
               <h3 className="text-2xl font-bold text-blue-600 mb-4">
                 {servicios[servicioActivo].titulo}
               </h3>
-              <p className="text-gray-600 mb-4">
-                {servicios[servicioActivo].p1}
-              </p>
-              <p className="text-gray-600">
-                {servicios[servicioActivo].p2}
-              </p>
+              <p className="text-gray-600 mb-4">{servicios[servicioActivo].p1}</p>
+              <p className="text-gray-600">{servicios[servicioActivo].p2}</p>
             </div>
 
-            {/* Indicadores */}
             <div className="flex gap-2 mt-8">
               {servicios.map((_, i) => (
                 <button
@@ -171,33 +122,34 @@ export default function Home({ openModal }) {
                 />
               ))}
             </div>
-
           </div>
         </div>
       </section>
 
-      {/* NUESTRA VISIÓN */}
+      {/* VISIÓN Y MISIÓN */}
       <section className="py-24 px-10 bg-gray-50">
         <h2 className="text-3xl font-bold text-center mb-4 text-gray-800">
-          Nuestra visión
+          Quiénes somos
         </h2>
         <p className="text-center text-gray-600 max-w-3xl mx-auto mb-16">
           Creemos que los datos no solo describen lo que ha ocurrido en una organización,
           sino que representan una oportunidad para entender, anticipar y transformar su futuro.
-          En un entorno cada vez más competitivo, la capacidad de tomar decisiones informadas
-          se convierte en una ventaja estratégica clave.
         </p>
 
         <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
 
+          {/* VISIÓN */}
           <div className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
             <img
               src="/evidencia.png"
-              alt="Decisiones basadas en evidencia"
+              alt="Nuestra visión"
               className="w-full h-48 object-cover"
             />
             <div className="p-6">
-              <h3 className="text-xl font-bold text-blue-600 mb-3">
+              <span className="text-xs font-semibold uppercase tracking-widest text-blue-600 mb-2 block">
+                Nuestra visión
+              </span>
+              <h3 className="text-xl font-bold text-gray-800 mb-3">
                 Decisiones basadas en evidencia
               </h3>
               <p className="text-gray-600 mb-3">
@@ -212,85 +164,33 @@ export default function Home({ openModal }) {
             </div>
           </div>
 
+          {/* MISIÓN */}
           <div className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
             <img
               src="/motor.png"
-              alt="Datos como motor de crecimiento"
+              alt="Nuestra misión"
               className="w-full h-48 object-cover"
             />
             <div className="p-6">
-              <h3 className="text-xl font-bold text-blue-600 mb-3">
+              <span className="text-xs font-semibold uppercase tracking-widest text-blue-600 mb-2 block">
+                Nuestra misión
+              </span>
+              <h3 className="text-xl font-bold text-gray-800 mb-3">
                 Datos como motor de crecimiento
               </h3>
               <p className="text-gray-600 mb-3">
-                Entendemos los datos como un activo estratégico que puede impulsar la innovación
-                y la eficiencia dentro de las organizaciones. Su correcta utilización permite optimizar procesos,
-                mejorar la experiencia del cliente y descubrir nuevas oportunidades de negocio.
+                Nuestra misión es democratizar el uso de la analítica avanzada en organizaciones
+                latinoamericanas, haciendo que el poder de los datos sea accesible, comprensible
+                y accionable para equipos de todos los niveles.
               </p>
               <p className="text-gray-600">
-                Nuestro enfoque busca cerrar la brecha entre el análisis técnico y la toma de decisiones,
-                asegurando que los insights generados se traduzcan en acciones concretas.
+                Acompañamos a nuestros clientes en cada etapa de su madurez analítica, desde la
+                estructuración de sus primeros pipelines hasta la implementación de modelos
+                predictivos en producción.
               </p>
             </div>
           </div>
 
-        </div>
-      </section>
-
-      {/* WEBINARS PREVIEW */}
-      <section ref={webinarRef} className="py-24 px-10 bg-white">
-        <div className="max-w-5xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-            <div>
-              <h2 className="text-3xl font-bold text-gray-800 mb-3">
-                Próximos webinars
-              </h2>
-              <p className="text-gray-600 max-w-xl">
-                Formación aplicada con expertos del sector. Sesiones intensivas orientadas
-                a resolver problemas reales con datos.
-              </p>
-            </div>
-            <button
-              onClick={() => navigate("/webinars")}
-              className="flex-shrink-0 border border-blue-600 text-blue-600 px-5 py-2 rounded-lg font-semibold hover:bg-blue-50 transition text-sm"
-            >
-              Ver todos los webinars →
-            </button>
-          </div>
-
-          <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-8">
-            {webinarsPreview.map((w, i) => (
-              <div
-                key={i}
-                className="group bg-gray-50 rounded-2xl overflow-hidden border border-gray-100 hover:shadow-xl hover:border-blue-100 transition-all"
-              >
-                <div className="relative">
-                  <img
-                    src={w.imagen}
-                    alt={w.titulo}
-                    className="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <span className="absolute top-3 left-3 bg-blue-600 text-white text-xs font-semibold px-3 py-1 rounded-full">
-                    {w.tag}
-                  </span>
-                </div>
-                <div className="p-6">
-                  <h3 className="text-base font-bold text-gray-800 mb-2 leading-snug">{w.titulo}</h3>
-                  <p className="text-gray-500 text-sm mb-3 leading-relaxed">{w.descripcion}</p>
-                  <p className="text-xs text-gray-400 mb-4">{w.fecha}</p>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-blue-700 font-bold">{formatPrecio(w.precio)}</span>
-                  </div>
-                  <button
-                    onClick={() => navigate("/webinars")}
-                    className="w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition text-sm"
-                  >
-                    Ver más
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
