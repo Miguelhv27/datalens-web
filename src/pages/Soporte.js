@@ -281,17 +281,16 @@ export default function Soporte() {
           No encontraste lo que buscabas?
         </h2>
         <p className="max-w-2xl mx-auto mb-8 text-blue-100">
-          Nuestro equipo esta disponible para ayudarte. Escríbenos y te damos
+          Nuestro equipo esta disponible para ayudarte. Escribenos y te damos
           una respuesta personalizada en menos de 24 horas habiles.
         </p>
-        
-          href="mailto:soporte@datalens.co"
-          className="bg-white text-blue-600 px-6 py-3 rounded font-semibold hover:bg-gray-100 transition inline-block"
-        <a>
+        <button
+          onClick={() => { window.location.href = "mailto:soporte@datalens.co"; }}
+          className="bg-white text-blue-600 px-6 py-3 rounded font-semibold hover:bg-gray-100 transition"
+        >
           Escribir al equipo de soporte
-        </a>
+        </button>
       </section>
-
     </div>
   );
 }
