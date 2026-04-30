@@ -1,8 +1,10 @@
 import { useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function Home({ openModal }) {
   const webinarRef = useRef(null);
   const [servicioActivo, setServicioActivo] = useState(0);
+  const navigate = useNavigate();
 
   const servicios = [
     {
@@ -25,26 +27,35 @@ export default function Home({ openModal }) {
     },
   ];
 
-  const webinars = [
+  const webinarsPreview = [
     {
       titulo: "Detección de fraude en banca",
       imagen: "/fraude_banca.png",
-      descripcion: "Aprende cómo implementar modelos predictivos para identificar transacciones sospechosas y reducir pérdidas financieras.",
+      descripcion: "Modelos predictivos para identificar transacciones sospechosas y reducir pérdidas financieras.",
       tag: "Finanzas",
+      fecha: "15 ago 2025",
+      precio: 1199000,
     },
     {
-      titulo: "Optimización de inventarios",
-      imagen: "/inventarios.png",
-      descripcion: "Descubre cómo predecir la demanda y mejorar la gestión de inventarios mediante modelos de machine learning.",
-      tag: "Operaciones",
-    },
-    {
-      titulo: "Analítica en el sector salud",
+      titulo: "Analítica clínica en el sector salud",
       imagen: "/datos_salud.png",
-      descripcion: "Explora cómo los datos clínicos pueden mejorar la eficiencia operativa y apoyar decisiones médicas.",
+      descripcion: "Cómo los datos clínicos pueden mejorar la eficiencia operativa y apoyar decisiones médicas.",
       tag: "Salud",
+      fecha: "5 sep 2025",
+      precio: 1299000,
+    },
+    {
+      titulo: "Business Intelligence para gerentes",
+      imagen: "/BI.png",
+      descripcion: "Dashboards, KPIs y storytelling con datos para líderes y tomadores de decisiones.",
+      tag: "Estrategia",
+      fecha: "12 sep 2025",
+      precio: 1199000,
     },
   ];
+
+  const formatPrecio = (precio) =>
+    precio.toLocaleString("es-CO", { style: "currency", currency: "COP", minimumFractionDigits: 0 });
 
   return (
     <div>
@@ -68,7 +79,7 @@ export default function Home({ openModal }) {
             </p>
             <div className="flex gap-4">
               <button
-                onClick={() => webinarRef.current.scrollIntoView({ behavior: "smooth" })}
+                onClick={() => navigate("/webinars")}
                 className="bg-blue-600 text-white px-6 py-3 rounded font-semibold hover:bg-blue-700 transition"
               >
                 Explorar webinars
@@ -226,52 +237,60 @@ export default function Home({ openModal }) {
         </div>
       </section>
 
-      {/* WEBINARS */}
+      {/* WEBINARS PREVIEW */}
       <section ref={webinarRef} className="py-24 px-10 bg-white">
-        <h2 className="text-3xl font-bold text-center mb-4 text-gray-800">
-          Webinars orientados a problemas reales
-        </h2>
-        <p className="text-center text-gray-600 max-w-2xl mx-auto mb-16">
-          Compartimos conocimiento aplicado a través de sesiones diseñadas para abordar desafíos reales
-          en diferentes industrias, conectando teoría con casos prácticos.
-        </p>
-
-        <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-8">
-          {webinars.map((w, i) => (
-            <div
-              key={i}
-              className="group relative bg-gray-50 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow"
-            >
-              {/* Imagen */}
-              <div className="relative">
-                <img
-                  src={w.imagen}
-                  alt={w.titulo}
-                  className="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                {/* Tag */}
-                <span className="absolute top-3 left-3 bg-blue-600 text-white text-xs font-semibold px-3 py-1 rounded-full">
-                  {w.tag}
-                </span>
-              </div>
-
-              {/* Contenido */}
-              <div className="p-6">
-                <h3 className="text-lg font-bold text-gray-800 mb-2">
-                  {w.titulo}
-                </h3>
-                <p className="text-gray-600 text-sm mb-5">
-                  {w.descripcion}
-                </p>
-                <button
-                  onClick={() => openModal("webinar")}
-                  className="w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition"
-                >
-                  Registrarme
-                </button>
-              </div>
+        <div className="max-w-5xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+              <h2 className="text-3xl font-bold text-gray-800 mb-3">
+                Próximos webinars
+              </h2>
+              <p className="text-gray-600 max-w-xl">
+                Formación aplicada con expertos del sector. Sesiones intensivas orientadas
+                a resolver problemas reales con datos.
+              </p>
             </div>
-          ))}
+            <button
+              onClick={() => navigate("/webinars")}
+              className="flex-shrink-0 border border-blue-600 text-blue-600 px-5 py-2 rounded-lg font-semibold hover:bg-blue-50 transition text-sm"
+            >
+              Ver todos los webinars →
+            </button>
+          </div>
+
+          <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-8">
+            {webinarsPreview.map((w, i) => (
+              <div
+                key={i}
+                className="group bg-gray-50 rounded-2xl overflow-hidden border border-gray-100 hover:shadow-xl hover:border-blue-100 transition-all"
+              >
+                <div className="relative">
+                  <img
+                    src={w.imagen}
+                    alt={w.titulo}
+                    className="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <span className="absolute top-3 left-3 bg-blue-600 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                    {w.tag}
+                  </span>
+                </div>
+                <div className="p-6">
+                  <h3 className="text-base font-bold text-gray-800 mb-2 leading-snug">{w.titulo}</h3>
+                  <p className="text-gray-500 text-sm mb-3 leading-relaxed">{w.descripcion}</p>
+                  <p className="text-xs text-gray-400 mb-4">{w.fecha}</p>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-blue-700 font-bold">{formatPrecio(w.precio)}</span>
+                  </div>
+                  <button
+                    onClick={() => navigate("/webinars")}
+                    className="w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition text-sm"
+                  >
+                    Ver más
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

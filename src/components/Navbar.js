@@ -32,6 +32,10 @@ export default function Navbar({ openModal }) {
           Inicio
         </Link>
 
+        <Link to="/webinars" className={linkStyle("/webinars")}>
+          Webinars
+        </Link>
+
         <Link to="/casos" className={linkStyle("/casos")}>
           Casos de uso
         </Link>

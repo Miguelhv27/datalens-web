@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { useState } from "react";
 import Home from "./pages/Home";
 import Casos from "./pages/Casos";
+import Webinars from "./pages/Webinars";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Modal from "./components/Modal";
@@ -31,6 +32,7 @@ function App() {
               }
             />
             <Route path="/casos" element={<Casos />} />
+            <Route path="/webinars" element={<Webinars openModal={openModal} />} />
           </Routes>
         </main>
 
