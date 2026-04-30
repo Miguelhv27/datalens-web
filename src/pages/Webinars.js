@@ -56,8 +56,8 @@ function DescuentosSection({ formatPrecio, openModal }) {
           <div className="grid md:grid-cols-3 gap-4 text-center">
             {[
               { label: "2 webinars", original: 1199000 + 1299000, descuento: 0.1 },
-              { label: "3 webinars", original: 1199000 + 1299000 + 1399000, descuento: 0.2 },
-              { label: "4 webinars", original: 1199000 + 1299000 + 1399000 + 1799000, descuento: 0.2 },
+              { label: "3 webinars", original: 1199000 + 1299000 + 1199000, descuento: 0.2 },
+              { label: "4 webinars", original: 1199000 + 1299000 + 1199000 + 1199000, descuento: 0.2 },
             ].map((e, i) => (
               <div key={i} className="bg-gray-50 rounded-xl p-4">
                 <p className="text-sm font-semibold text-gray-600 mb-2">{e.label}</p>
